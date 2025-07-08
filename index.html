@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Audios Binaurales</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container" style="padding: 20px 0; text-align: center;">
+            <!-- Podrías poner un logo o título principal del sitio aquí si quisieras -->
+            <!-- <h1>Peacefreq</h1> -->
+        </div>
+        <nav id="main-nav" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding-bottom: 20px;">
+            <button class="cta-btn" data-section="demo-binaural">Crear Audio Binaural (Demo)</button>
+            <button class="cta-btn" data-section="demo-pure-freq">Crear Frecuencia Pura (Demo)</button>
+            <button class="cta-btn" data-section="demo-stock-listen">Audios de Stock (Demo Escucha)</button>
+            <a href="SALES_PAGE_URL_PLACEHOLDER" class="cta-btn" target="_blank">Página de Ventas</a>
+            <button class="cta-btn" data-section="library-auth">Mi Biblioteca / Registrarse</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="demo-binaural" class="content-section active">
+            <h1>Demo: Crear Audio Binaural Educativo</h1>
+            <p class="intro" style="text-align: center;">Descubre cómo se forman los tonos binaurales escuchando cada componente por separado y luego su combinación.</p>
+            <!-- El contenido específico de esta demo (inputs de frecuencia, botones de generación/reproducción) se implementará en la Fase 1 -->
+            <div class="cta-box">
+                <p>¿Listo para explorar más y guardar tus creaciones? <button class="cta-btn" data-section="library-auth">Accede a Mi Biblioteca y Regístrate</button></p>
+            </div>
+        </section>
+
+        <section id="demo-pure-freq" class="content-section" style="display: none;">
+            <h1>Demo: Crear Frecuencia Pura</h1>
+            <p class="intro" style="text-align: center;">Experimenta con la generación de tonos puros y siente su vibración.</p>
+            <!-- El contenido específico de esta demo se implementará en la Fase 1 -->
+            <div class="cta-box">
+                <p>¿Quieres guardar esta frecuencia y acceder a más opciones? <button class="cta-btn" data-section="library-auth">Regístrate para la versión completa</button></p>
+            </div>
+        </section>
+
+        <section id="demo-stock-listen" class="content-section" style="display: none;">
+            <h1>Demo: Audios de Stock (Escucha)</h1>
+            <p class="intro" style="text-align: center;">Sumérgete en una selección de nuestros sonidos ambientales para relajarte y concentrarte.</p>
+            <!-- El contenido específico de esta demo (lista de audios y reproductores simples) se implementará en la Fase 1 -->
+            <div class="cta-box">
+                <p>Accede a nuestra biblioteca completa de sonidos de stock y herramientas de mezcla. <button class="cta-btn" data-section="library-auth">Desbloquea con tu cuenta</button></p>
+            </div>
+        </section>
+
+        <section id="library-auth" class="content-section" style="display: none;">
+            <h1>Mi Biblioteca / Acceso Completo</h1>
+            <p class="intro" style="text-align: center;">Para guardar tus creaciones, acceder a funciones avanzadas y explorar todo el potencial de Peacefreq, por favor regístrate o inicia sesión.</p>
+            <!-- Aquí irá el formulario de registro/login o un CTA más detallado en fases posteriores -->
+            <div class="cta-box">
+                <h2>Únete a Peacefreq</h2>
+                <p>Regístrate gratis para comenzar a construir tu biblioteca personal de frecuencias sanadoras y acceder a más herramientas.</p>
+                <button class="cta-btn" id="go-to-register-btn">Crear Cuenta</button>
+                <p style="margin-top:15px;">¿Ya tienes cuenta? <a href="#" id="go-to-login-link">Inicia Sesión</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align: center; padding: 20px 0; margin-top: 40px; border-top: 1px solid #e0d0f0;">
+        <p>&copy; 2023 Peacefreq. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

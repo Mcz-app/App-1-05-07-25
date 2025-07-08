@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peacefreq: Descubre el Poder Sanador de las Frecuencias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Considerar Font Awesome si se usarán iconos directamente en landing.html -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> -->
+</head>
+<body>
+
+    <header class="container" style="text-align: center; padding-top: 40px; padding-bottom: 20px;">
+        <h1>Bienvenido a Peacefreq</h1>
+        <p class="intro">Tu espacio para explorar, comprender y utilizar el poder transformador del sonido y las frecuencias para tu bienestar integral.</p>
+        <hr class="divider">
+    </header>
+
+    <main>
+        <section id="pfql-landing-intro-education" class="container">
+            <h2>La Ciencia y el Arte de las Frecuencias Sanadoras</h2>
+            <p>Desde tiempos ancestrales, el sonido ha sido una herramienta para la sanación y la conexión espiritual. Hoy, la ciencia comienza a revelar cómo diferentes frecuencias vibratorias pueden interactuar con nuestra biología, influenciando nuestras emociones, pensamientos y salud física. En Peacefreq, te invitamos a descubrir este fascinante mundo.</p>
+            <div class="cta-box" style="margin-bottom: 40px;">
+                <p>¿Interesado en profundizar? Conoce los fundamentos científicos y el legado de pioneros como Royal Rife.</p>
+                <a href="SALES_PAGE_URL_PLACEHOLDER" class="cta-btn" target="_blank">Leer Nuestra Guía Maestra</a>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section id="pfql-landing-demo-binaural" class="container">
+            <h2>Prueba Nuestro Generador Binaural Educativo</h2>
+            <p class="intro">Los audios binaurales se crean presentando frecuencias ligeramente diferentes en cada oído, lo que lleva al cerebro a percibir un tercer tono "fantasma". Esta demo te permite escuchar primero cada componente individualmente (10 segundos por oído) y luego el efecto combinado (10 segundos) para una clara comprensión.</p>
+
+            <!-- Placeholders para la demo binaural -->
+            <div>
+                <label for="pfql-land-binaural-freq-left">Frec. Izquierda (4-10000 Hz):</label>
+                <input type="number" id="pfql-land-binaural-freq-left" name="pfql-land-binaural-freq-left" min="4" max="10000" placeholder="Ej: 200">
+            </div>
+            <div>
+                <label for="pfql-land-binaural-freq-right">Frec. Derecha (4-10000 Hz):</label>
+                <input type="number" id="pfql-land-binaural-freq-right" name="pfql-land-binaural-freq-right" min="4" max="10000" placeholder="Ej: 210">
+            </div>
+            <button id="pfql-land-generate-sequential-btn" class="cta-btn" disabled style="margin-top:15px;">Generar y Escuchar Componentes</button>
+            <button id="pfql-land-play-mixed-binaural-btn" class="cta-btn" disabled style="display:none; margin-top:10px; background-color: #5a2680;">Escuchar Efecto Combinado</button>
+            <p id="pfql-land-binaural-feedback" class="pfql-feedback-area" style="margin-top:15px;">Introduce ambas frecuencias para comenzar.</p>
+            <p id="pfql-land-binaural-generation-count" class="note" style="margin-top:10px;"></p>
+        </section>
+
+        <hr class="divider">
+
+        <section id="pfql-landing-demo-pure-freq" class="container">
+            <h2>Experimenta con Frecuencias Puras</h2>
+            <p class="intro">Genera un tono puro y siente su vibración. Las frecuencias puras se utilizan en diversas terapias de sonido para promover estados específicos de relajación o enfoque. Duración de la demo: 30 segundos.</p>
+
+            <!-- Placeholders para la demo de frecuencia pura -->
+            <div>
+                <label for="pfql-land-pure-freq-input">Frecuencia (20-20000 Hz):</label>
+                <input type="number" id="pfql-land-pure-freq-input" name="pfql-land-pure-freq-input" min="20" max="20000" placeholder="Ej: 528">
+            </div>
+            <button id="pfql-land-generate-pure-freq-btn" class="cta-btn" disabled style="margin-top:15px;">Generar y Escuchar Frecuencia Pura</button>
+            <p id="pfql-land-pure-freq-feedback" class="pfql-feedback-area" style="margin-top:15px;">Introduce una frecuencia para comenzar.</p>
+            <p id="pfql-land-pure-freq-generation-count" class="note" style="margin-top:10px;"></p>
+        </section>
+
+        <hr class="divider">
+
+        <section id="pfql-landing-demo-stock" class="container">
+            <h2>Relájate con Nuestros Audios de Muestra</h2>
+            <p class="intro">Disfruta de una breve selección de nuestros audios de stock diseñados para la calma y el bienestar. En la aplicación completa, podrás mezclarlos con tus propias frecuencias.</p>
+
+            <!-- Audios de Stock con reproductores nativos -->
+            <div id="pfql-land-stock-audio-list">
+                <div class="pfql-stock-audio-item">
+                    <strong>Frecuencias Combinadas (1500 Hz Izq & 200 Hz Der)</strong>
+                    <audio src="https://peacefreq.com/wp-content/uploads/2025/06/Freq-1500-hz-Izq-y-200-hz-der-combinadas.wav" controls preload="none" style="width: 100%; margin-top: 5px;"></audio>
+                </div>
+                <div class="pfql-stock-audio-item">
+                    <strong>6 Frecuencias Alternadas</strong>
+                    <audio src="https://peacefreq.com/wp-content/uploads/2025/06/6-Freq_alternadas.wav" controls preload="none" style="width: 100%; margin-top: 5px;"></audio>
+                </div>
+                <div class="pfql-stock-audio-item">
+                    <strong>2 Frecuencias Alternadas (1500 Hz & 1200 Hz)</strong>
+                    <audio src="https://peacefreq.com/wp-content/uploads/2025/06/2-Freq_alternadas_1500_1200.wav" controls preload="none" style="width: 100%; margin-top: 5px;"></audio>
+                </div>
+                <div class="pfql-stock-audio-item">
+                    <strong>Cuencos Sanadores</strong>
+                    <audio src="https://peacefreq.com/wp-content/uploads/2025/05/cuencos.wav" controls preload="none" style="width: 100%; margin-top: 5px;"></audio> <!-- Asumiendo misma estructura de ruta -->
+                </div>
+                <div class="pfql-stock-audio-item">
+                    <strong>Olas del Mar</strong>
+                    <audio src="https://peacefreq.com/wp-content/uploads/2025/05/olas_mar.wav" controls preload="none" style="width: 100%; margin-top: 5px;"></audio> <!-- Asumiendo misma estructura de ruta -->
+                </div>
+                <div class="pfql-stock-audio-item">
+                    <strong>Río Relajante</strong>
+                    <audio src="https://peacefreq.com/wp-content/uploads/2025/05/rio_relajante.wav" controls preload="none" style="width: 100%; margin-top: 5px;"></audio> <!-- Asumiendo misma estructura de ruta -->
+                </div>
+            </div>
+            <!-- El párrafo de feedback #pfql-land-stock-feedback ya no es necesario aquí -->
+        </section>
+
+        <hr class="divider">
+
+        <section id="pfql-landing-cta-register" class="container cta-box">
+            <h2>Desbloquea Todo el Potencial de Peacefreq</h2>
+            <p class="intro" style="font-size: 1.2rem;">¿Listo para llevar tu experiencia de sanación vibracional al siguiente nivel?</p>
+            <p>Regístrate gratis para acceder a la aplicación completa donde podrás:
+                <ul style="list-style-type: disc; margin-left: 20px; text-align: left; display: inline-block;">
+                    <li>Guardar todas tus creaciones en tu biblioteca personal.</li>
+                    <li>Generar audios de mayor duración (hasta 1 minuto en la versión básica de la app).</li>
+                    <li>Utilizar nuestro mezclador para combinar frecuencias puras con sonidos de stock.</li>
+                    <li>¡Y mucho más en futuras actualizaciones!</li>
+                </ul>
+            </p>
+            <a href="register.html" class="cta-btn" style="font-size: 1.2rem; padding: 15px 30px;">Regístrate Gratis y Accede a la App</a>
+            <p style="margin-top: 20px;">Al registrarte, aceptas nuestros Términos de Servicio y Política de Privacidad (enlaces placeholder).</p>
+        </section>
+    </main>
+
+    <footer class="container" style="text-align: center; padding-bottom: 40px; padding-top: 20px;">
+        <p>&copy; 2023-2024 Peacefreq. Todos los derechos reservados.</p>
+        <p><a href="#terms">Términos de Servicio</a> | <a href="#privacy">Política de Privacidad</a></p>
+    </footer>
+
+    <script src="landing_app.js"></script>
+</body>
+</html>

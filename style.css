@@ -1,0 +1,230 @@
+/* ESTILOS GENERALES */
+body {
+  font-family: 'Raleway', sans-serif;
+  background-color: #f9f4ff;
+  color: #333;
+  margin: 0;
+  padding: 40px 20px;
+  line-height: 1.6;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 40px;
+}
+
+/* DIVISORES */
+.divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #7030a0, transparent);
+  margin: 40px 0;
+}
+
+/* TIPOGRAFÍA */
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #7030a0;
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  color: #7030a0;
+  font-size: 1.8rem;
+  margin: 40px 0 20px;
+}
+
+h3 {
+  font-family: 'Playfair Display', serif;
+  color: #7030a0;
+  font-size: 1.4rem;
+}
+
+.intro {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+em {
+  font-style: italic;
+  color: #5a2680;
+}
+
+strong {
+  font-weight: 700;
+  color: #5a2680;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+.conclusion {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* LISTAS */
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+.legacy-list li {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+/* TABLA DE FRECUENCIAS */
+.frequency-table {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+}
+
+.table-row {
+  display: flex;
+}
+
+.table-row.header {
+  font-weight: 700;
+  border-bottom: 2px solid #7030a0;
+}
+
+.table-cell {
+  flex: 1;
+  padding: 10px 15px;
+  border-bottom: 1px solid #e0d0f0;
+}
+
+
+
+/* CTA (CALL TO ACTION) */
+.cta-box {
+  background-color: #f0e6ff;
+  padding: 25px;
+  border-radius: 8px;
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid #d9c0f0;
+}
+
+.cta-btn {
+  display: inline-block;
+  background-color: #7030a0;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #5a2680;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .table-cell {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Asegurar que .container.cta-box se centre horizontalmente */
+.container.cta-box {
+    margin-left: auto;
+    margin-right: auto;
+    /* Mantener los márgenes verticales originales de .cta-box si se desea,
+       ya que .container tiene margin: 0 auto; que pondría 0 vertical.
+       La regla original de .cta-box es margin: 40px 0; */
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* ESTILOS ESPECÍFICOS PARA LA APLICACIÓN/DEMO CON PREFIJO PFQL- */
+
+/* Área de Feedback para Demos */
+.pfql-feedback-area {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.8rem; /* Un poco más de padding */
+    background-color: #f0e6ff; /* Violeta muy pálido, como .cta-box */
+    border-left: 4px solid #7030a0; /* Violeta principal del tema */
+    color: #5a2680; /* Un violeta más oscuro para el texto, como em/strong */
+    border-radius: 4px; /* Bordes redondeados suaves */
+    min-height: 1.5em;
+    font-style: italic;
+    font-size: 0.95rem; /* Ligeramente más grande que .note */
+    line-height: 1.5;
+}
+
+/* Ítems en la lista de Audios de Stock de la Demo */
+.pfql-stock-audio-item {
+    margin-bottom: 12px; /* Un poco más de margen */
+    padding: 12px 15px; /* Un poco más de padding */
+    background-color: #f8f9fa; /* Un gris muy claro, casi blanco */
+    border-radius: 6px;
+    border: 1px solid #e0d0f0; /* Borde violeta pálido, como .table-cell */
+    display: flex; /* Para alinear texto y botón */
+    justify-content: space-between; /* Separar nombre del botón */
+    align-items: center; /* Centrar verticalmente */
+}
+
+.pfql-stock-audio-item strong {
+    color: #333; /* Mantener el color por defecto de strong o ajustarlo */
+}
+
+/* Inputs numéricos específicos de las demos si necesitan un ancho base */
+#pfql-land-binaural-freq-left,
+#pfql-land-binaural-freq-right,
+#pfql-land-pure-freq-input {
+    width: 120px;
+    padding: 0.5rem; /* Un padding estándar */
+    /* Heredan otros estilos de input[type="number"] si los hubiera globales,
+       o del user-agent si no. El CSS provisto no tiene estilos globales para input. */
+}
+
+/* Estilo para botones .cta-btn que también son .small-btn */
+.cta-btn.small-btn {
+    padding: 6px 12px; /* Más pequeño */
+    font-size: 0.9rem;
+    margin-top: 0; /* Anular el margin-top de .cta-btn si es necesario en este contexto */
+    font-weight: normal; /* Un poco menos de énfasis */
+}
+
+/* Ocultar elementos con la clase pfql-hidden (usada por JS) */
+.pfql-hidden {
+    display: none !important;
+}
