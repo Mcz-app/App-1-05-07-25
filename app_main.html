@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peacefreq App - Principal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- En el futuro, esta página podría tener su propio CSS dedicado o usar uno común para la app -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos rápidos para el placeholder */
+        body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh;}
+        .main-app-container { text-align: center; }
+        .logout-btn { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container main-app-container">
+        <h1>Bienvenido a la Aplicación Peacefreq</h1>
+        <p class="intro">¡Has iniciado sesión correctamente!</p>
+        <p>El contenido principal de la aplicación y las herramientas de creación irán aquí.</p>
+        <p>Usuario actual (simulado): <span id="pfql-current-user-display">Cargando...</span></p>
+
+        <hr class="divider">
+
+        <p>Navegación de la App (Placeholder):</p>
+        <nav id="pfql-app-main-nav" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding-bottom: 20px; margin-top:10px;">
+            <button class="cta-btn" data-section="app-binaural">Crear Audio Binaural</button>
+            <button class="cta-btn" data-section="app-pure-freq">Crear Frecuencia Pura</button>
+            <button class="cta-btn" data-section="app-mixer">Mezclador</button>
+            <button class="cta-btn" data-section="app-library">Mi Biblioteca</button>
+        </nav>
+
+        <div id="pfql-app-content-area" style="margin-top:20px; padding:20px; border:1px dashed #ccc;">
+            Contenido de la sección de la app se mostrará aquí...
+        </div>
+
+        <button id="pfql-logout-btn" class="cta-btn logout-btn" style="background-color: #d9534f; border-color: #d43f3a;">Cerrar Sesión</button>
+    </div>
+
+    <script src="app_main.js"></script>
+</body>
+</html>
