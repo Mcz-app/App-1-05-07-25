@@ -1,0 +1,192 @@
+/* ESTILOS GENERALES (Base del Tema Peacefreq) */
+body {
+  font-family: 'Raleway', sans-serif;
+  background-color: #f9f4ff; /* Fondo violeta muy pálido */
+  color: #333; /* Color de texto principal */
+  margin: 0;
+  padding: 40px 20px; /* Padding general para centrar contenido si no es full-width */
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centrar contenido como el header y footer si no son full-width */
+  min-height: 100vh;
+}
+
+/* CONTENEDOR PRINCIPAL (Usado para header, main, footer en login.html) */
+.container {
+  max-width: 1000px;
+  width: 100%; /* Para que el fondo blanco del container en header/footer ocupe el ancho */
+  margin: 0 auto; /* Centrado para el contenido principal */
+  background: #fff; /* Fondo blanco para las "tarjetas" de contenido */
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 20px 40px; /* Ajustado para login.html */
+}
+
+/* Ajuste para header y footer para que el fondo blanco no se aplique si son full-width conceptualmente */
+body > header.container,
+body > footer.container {
+    background: transparent; /* Header y footer transparentes, el color de fondo lo da el body */
+    box-shadow: none;
+    border-radius: 0;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+/* Si el main es el único .container que debe parecer tarjeta: */
+main.container {
+    padding: 40px; /* Padding original para el contenido principal */
+}
+
+
+/* DIVISORES */
+.divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #7030a0, transparent);
+  margin: 30px 0; /* Ajustado */
+}
+
+/* TIPOGRAFÍA (Base del Tema) */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: #7030a0; /* Violeta principal */
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 20px; /* Ajustado */
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin: 30px 0 15px; /* Ajustado */
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+.intro {
+  font-size: 1.1rem;
+  font-weight: 400; /* Un poco menos bold que el original 500 */
+  margin-bottom: 25px;
+  color: #555; /* Un gris un poco más oscuro para intros */
+}
+
+em {
+  font-style: italic;
+  color: #5a2680; /* Violeta oscuro */
+}
+
+strong {
+  font-weight: 700;
+  color: #5a2680;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* LISTAS (Si se usan) */
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+/* CTA (CALL TO ACTION) BUTTON (Base del Tema) */
+.cta-btn {
+  display: inline-block;
+  background-color: #7030a0; /* Violeta principal */
+  color: white !important; /* Asegurar texto blanco */
+  padding: 12px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500; /* Raleway bold */
+  font-family: 'Raleway', sans-serif;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #5a2680; /* Violeta oscuro */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ESTILOS ESPECÍFICOS PARA FORMULARIO DE LOGIN (pfql-login) */
+
+/* Contenedor específico para el formulario dentro del .container principal */
+/* .form-container se define en la base del tema y se usa en login.html */
+/* main.container.form-container hereda de .container y .form-container */
+
+#pfql-login-form .pfql-form-group { /* Usando la clase prefijada común */
+    margin-bottom: 22px;
+}
+
+#pfql-login-form .pfql-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #5a2680;
+    font-size: 0.95rem;
+}
+
+#pfql-login-form input[type="email"],
+#pfql-login-form input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0d0f0;
+    border-radius: 6px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 1rem;
+    color: #333;
+    background-color: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#pfql-login-form input[type="email"]:focus,
+#pfql-login-form input[type="password"]:focus {
+    border-color: #7030a0;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(112, 48, 160, 0.15);
+}
+
+/* Estilos para enlaces dentro de los formularios o CTAs de formulario */
+.form-container p a,
+footer.container p a {
+    color: #7030a0;
+    font-weight: 500;
+    text-decoration: underline;
+}
+.form-container p a:hover,
+footer.container p a:hover {
+    color: #5a2680;
+    text-decoration: none;
+}
+
+/* RESPONSIVE (Heredado del tema general, se aplicará) */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  main.container.form-container { /* Asegurar que el form-container también se ajuste */
+    padding: 30px 20px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}

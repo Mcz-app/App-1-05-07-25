@@ -228,3 +228,84 @@ li {
 .pfql-hidden {
     display: none !important;
 }
+
+/* ESTILOS PARA FORMULARIOS (Registro / Login) */
+.form-container { /* Usado en register.html y login.html para envolver el form */
+    max-width: 500px;
+    /* Se espera que .form-container también sea .container para el centrado y fondo blanco,
+       así que margin: 0 auto; y background: #fff; vendrán de .container */
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label,
+#pfql-register-form label { /* Asegurar que las labels dentro del form específico tomen este estilo */
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500; /* Raleway bold */
+    color: #5a2680; /* Violeta oscuro del tema para énfasis */
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+#pfql-register-form input[type="text"],
+#pfql-register-form input[type="email"],
+#pfql-register-form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0d0f0; /* Borde violeta pálido del tema */
+    border-radius: 6px; /* Consistente con .cta-btn */
+    font-family: 'Raleway', sans-serif; /* Asegurar la fuente correcta */
+    font-size: 1rem;
+    color: #333; /* Color de texto principal */
+    background-color: #fff; /* Fondo blanco para el input */
+    box-sizing: border-box;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+#pfql-register-form input[type="text"]:focus,
+#pfql-register-form input[type="email"]:focus,
+#pfql-register-form input[type="password"]:focus {
+    border-color: #7030a0; /* Color primario del tema al enfocar */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(112, 48, 160, 0.2); /* Sombra de foco suave con color primario */
+}
+
+.form-group-checkbox {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacio entre checkbox y label */
+}
+
+.form-group-checkbox input[type="checkbox"] {
+    margin-right: 0; /* Quitar margen si se usa gap */
+    width: auto; /* Resetear ancho para checkboxes */
+    flex-shrink: 0; /* Evitar que el checkbox se encoja */
+}
+
+.form-group-checkbox label,
+#pfql-register-form .form-group-checkbox label { /* Especificidad para la label del checkbox */
+    margin-bottom: 0;
+    font-weight: normal; /* Texto normal para la label del checkbox */
+    color: #333;
+    font-size: 0.9rem;
+    line-height: 1.4; /* Mejorar legibilidad si el texto es largo */
+    display: inline; /* Permitir que la label fluya con el checkbox */
+}
+
+.form-group-checkbox label a,
+#pfql-register-form .form-group-checkbox label a {
+    color: #7030a0; /* Color primario del tema para enlaces */
+    text-decoration: underline;
+}
+
+.form-group-checkbox label a:hover,
+#pfql-register-form .form-group-checkbox label a:hover {
+    color: #5a2680; /* Violeta oscuro al hacer hover */
+}
