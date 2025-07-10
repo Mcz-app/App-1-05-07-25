@@ -1,5 +1,7 @@
 console.log("forgot_password_app.js cargado.");
 
+const RESET_EMAIL_KEY = 'peacefreqPasswordResetEmail'; // Misma clave que en reset_password_app.js
+
 document.addEventListener('DOMContentLoaded', () => {
     console.log("DOM para forgot_password.html completamente cargado.");
 
@@ -41,11 +43,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Simulación de envío de instrucciones
             console.log(`Simulando envío de instrucciones de reseteo para: ${email}`);
+
+            // Guardar el email para la página de reseteo (simulación de token/enlace)
+            localStorage.setItem(RESET_EMAIL_KEY, email);
+            console.log(`forgot_password_app.js: Guardado en localStorage - ${RESET_EMAIL_KEY} = ${email}`); // NUEVO LOG
+
             displayForgotFeedback(`Si una cuenta con el correo electrónico ${email} existe en nuestros registros, hemos enviado (simulado el envío) un enlace con instrucciones para restablecer tu contraseña. Por favor, revisa tu bandeja de entrada y también tu carpeta de spam.`, false);
 
             emailInput.value = ''; // Limpiar el campo de email
-            // Opcionalmente, deshabilitar el botón para prevenir múltiples envíos
-            // this.querySelector('button[type="submit"]').disabled = true;
+            // Opcionalmente, deshabilitar el botón aquí después de un "envío" exitoso
+            // const submitButton = forgotForm.querySelector('button[type="submit"]');
+            // if(submitButton) submitButton.disabled = true;
         });
     }
 });
