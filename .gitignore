@@ -1,0 +1,14 @@
+# Ignorar dependencias de Node si se usan en el futuro
+/node_modules
+
+# Ignorar archivos de configuración de IDEs comunes
+.vscode/
+.idea/
+
+# Ignorar archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# Otros archivos que no se quieran en el repo
+# *.log
+# local_settings.py

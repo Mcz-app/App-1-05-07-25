@@ -1,0 +1,105 @@
+/* Estilos para la aplicación principal (app_main.html) */
+/* Por ahora, puede incluir la base del tema si es necesario,
+   o estar vacío si app_main.html usará un theme_base.css global
+   y solo necesitará estilos muy específicos aquí. */
+
+/* Copiamos la base del tema para que sea autónomo por ahora */
+body {
+  font-family: 'Raleway', sans-serif;
+  background-color: #f9f4ff;
+  color: #333;
+  margin: 0;
+  padding: 0; /* El container principal de la app manejará su padding */
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 20px 40px;
+}
+
+/* Específico para el contenedor principal de app_main.html */
+.main-app-container {
+    text-align: center;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: #7030a0;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.intro {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 25px;
+  color: #555;
+}
+
+.cta-btn {
+  display: inline-block;
+  background-color: #7030a0;
+  color: white !important;
+  padding: 10px 20px; /* Ligeramente más pequeños para nav interna */
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  font-family: 'Raleway', sans-serif;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+  margin: 5px; /* Margen para botones de navegación */
+}
+
+.cta-btn:hover {
+  background-color: #5a2680;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.logout-btn { /* Estilo específico para el botón de logout */
+    background-color: #d9534f !important; /* Rojo para logout */
+    border-color: #d43f3a !important;
+    margin-top: 30px !important;
+}
+.logout-btn:hover {
+    background-color: #c9302c !important; /* Rojo más oscuro al pasar el ratón */
+}
+
+
+#pfql-app-content-area {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px dashed #e0d0f0; /* Borde suave del tema */
+    min-height: 200px;
+    background-color: #fdfaff; /* Fondo muy ligeramente diferente para el área de contenido */
+    border-radius: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+   main.container.main-app-container {
+    padding: 20px 15px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+}

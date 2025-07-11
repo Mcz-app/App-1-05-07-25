@@ -236,12 +236,15 @@ li {
        así que margin: 0 auto; y background: #fff; vendrán de .container */
 }
 
-.form-group {
+.form-group { /* Esta clase se usará con prefijo en el HTML: pfql-form-group */
     margin-bottom: 20px;
 }
 
 .form-group label,
-#pfql-register-form label { /* Asegurar que las labels dentro del form específico tomen este estilo */
+#pfql-register-form label,
+#pfql-login-form label, /* Añadido para login */
+#pfql-forgot-password-form label, /* Añadido para forgot */
+#pfql-reset-password-form label /* Añadido para reset */ {
     display: block;
     margin-bottom: 6px;
     font-weight: 500; /* Raleway bold */
@@ -253,7 +256,12 @@ li {
 .form-group input[type="password"],
 #pfql-register-form input[type="text"],
 #pfql-register-form input[type="email"],
-#pfql-register-form input[type="password"] {
+#pfql-register-form input[type="password"],
+#pfql-login-form input[type="email"], /* Añadido para login */
+#pfql-login-form input[type="password"], /* Añadido para login */
+#pfql-forgot-password-form input[type="email"], /* Añadido para forgot */
+#pfql-reset-password-form input[type="email"], /* Añadido para reset */
+#pfql-reset-password-form input[type="password"] /* Añadido para reset */ {
     width: 100%;
     padding: 12px;
     border: 1px solid #e0d0f0; /* Borde violeta pálido del tema */
@@ -270,13 +278,18 @@ li {
 .form-group input[type="password"]:focus,
 #pfql-register-form input[type="text"]:focus,
 #pfql-register-form input[type="email"]:focus,
-#pfql-register-form input[type="password"]:focus {
+#pfql-register-form input[type="password"]:focus,
+#pfql-login-form input[type="email"]:focus, /* Añadido para login */
+#pfql-login-form input[type="password"]:focus, /* Añadido para login */
+#pfql-forgot-password-form input[type="email"]:focus, /* Añadido para forgot */
+#pfql-reset-password-form input[type="email"]:focus, /* Añadido para reset */
+#pfql-reset-password-form input[type="password"]:focus /* Añadido para reset */ {
     border-color: #7030a0; /* Color primario del tema al enfocar */
     outline: none;
     box-shadow: 0 0 0 3px rgba(112, 48, 160, 0.2); /* Sombra de foco suave con color primario */
 }
 
-.form-group-checkbox {
+.form-group-checkbox { /* Esta clase se usará con prefijo en el HTML: pfql-form-group-checkbox */
     margin-bottom: 20px;
     display: flex;
     align-items: center;
@@ -308,4 +321,131 @@ li {
 .form-group-checkbox label a:hover,
 #pfql-register-form .form-group-checkbox label a:hover {
     color: #5a2680; /* Violeta oscuro al hacer hover */
+}
+
+/* Clases prefijadas específicas para formularios que usarán los HTML */
+/* Estas reglas deben replicar o reemplazar las genéricas .form-group y .form-group-checkbox si se usan prefijos en el HTML */
+
+.pfql-form-group {
+    margin-bottom: 22px;
+}
+
+.pfql-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #5a2680;
+    font-size: 0.95rem;
+}
+
+.pfql-form-group input[type="text"],
+.pfql-form-group input[type="email"],
+.pfql-form-group input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0d0f0;
+    border-radius: 6px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 1rem;
+    color: #333;
+    background-color: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pfql-form-group input[type="text"]:focus,
+.pfql-form-group input[type="email"]:focus,
+.pfql-form-group input[type="password"]:focus {
+    border-color: #7030a0;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(112, 48, 160, 0.15);
+}
+
+.pfql-form-group-checkbox {
+    margin-bottom: 22px;
+    display: flex;
+    align-items: flex-start; /* Alinear mejor con textos largos */
+    gap: 10px;
+}
+
+.pfql-form-group-checkbox input[type="checkbox"] {
+    margin-top: 3px; /* Alinear con la primera línea de la label */
+    width: auto;
+    flex-shrink: 0;
+}
+
+.pfql-form-group-checkbox label {
+    margin-bottom: 0;
+    font-weight: normal;
+    color: #444;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    display: inline;
+}
+
+.pfql-form-group-checkbox label a {
+    color: #7030a0;
+    text-decoration: underline;
+}
+
+.pfql-form-group-checkbox label a:hover {
+    color: #5a2680;
+    text-decoration: none;
+}
+
+/* Ajuste para header y footer para que el fondo blanco no se aplique si son full-width conceptualmente */
+/* Esta regla es más específica y debe ir después de la regla .container general si se quiere anular el background */
+body > header.container,
+body > footer.container {
+    background: transparent !important; /* Asegurar transparencia */
+    box-shadow: none !important; /* Quitar sombra */
+    border-radius: 0 !important; /* Quitar redondeo */
+}
+
+/* Ajuste para el main container de las páginas de formulario */
+main.container.form-container {
+    background: #fff !important; /* Asegurar fondo blanco para el form container */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1) !important; /* Mantener sombra */
+    border-radius: 10px !important; /* Mantener redondeo */
+    margin-top: 20px; /* Espacio desde el header */
+    margin-bottom: 20px; /* Espacio antes del footer */
+}
+
+/* Ajustes para los botones dentro de los items de la demo de stock */
+.pfql-stock-audio-item .cta-btn.small-btn {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    margin-top: 0;
+    font-weight: 500;
+}
+
+/* Estilos para los elementos de audio HTML5 en la demo de stock */
+.pfql-stock-audio-item audio {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* Estilos para el contenedor de la lista de audios de stock */
+#pfql-land-stock-audio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Espacio entre items de audio */
+}
+
+/* Estilos específicos para los botones de la demo binaural */
+#pfql-land-generate-sequential-btn,
+#pfql-land-play-mixed-binaural-btn {
+    margin-right: 10px; /* Espacio entre ellos si están en la misma línea */
+}
+#pfql-land-play-mixed-binaural-btn[style*="display:none"] + #pfql-land-generate-sequential-btn,
+#pfql-land-play-mixed-binaural-btn.pfql-hidden + #pfql-land-generate-sequential-btn {
+    margin-right: 0; /* No añadir margen si el de play mixed está oculto */
+}
+
+/* Quitar margen superior del primer grupo de formulario si está después de una intro */
+.intro + #pfql-register-form .pfql-form-group:first-child,
+.intro + #pfql-login-form .pfql-form-group:first-child,
+.intro + #pfql-forgot-password-form .pfql-form-group:first-child,
+.intro + #pfql-reset-password-form .pfql-form-group:first-child {
+    margin-top: 0;
 }

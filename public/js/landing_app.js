@@ -347,7 +347,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const freqVal = parseFloat(landPureFreqInput.value);
         const isValid = !isNaN(freqVal) && freqVal >= 20 && freqVal <= 20000;
         let limitReached = generationCount >= MAX_GENERATIONS;
-        if (landGeneratePureFreqBtn) landGeneratePureFreqBtn.disabled = !(isValid && !limitReached);
+        if (landGeneratePureFreqBtn) {
+            if (activeLandPureFreqSourceNode) {
+                landGeneratePureFreqBtn.disabled = false;
+            } else {
+                landGeneratePureFreqBtn.disabled = !(isValid && !limitReached);
+            }
+        }
         return isValid;
     }
 
@@ -357,7 +363,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (landGeneratePureFreqBtn) {
         landGeneratePureFreqBtn.addEventListener('click', () => {
-            stopAllDemoAudioPlayback();
 
             const localAudioContext = getAudioContext();
             if (!localAudioContext) {
@@ -368,18 +373,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const handlePureFrequencyAction = () => {
                 console.log('Estado de activeLandPureFreqSourceNode al inicio de handlePureFrequencyAction (PURE FREQ):', activeLandPureFreqSourceNode);
 
-                // Si el TEXTO del botón es "Detener Frecuencia", significa que el usuario quiere detener el audio actual.
-                // activeLandPureFreqSourceNode debería estar activo si el botón dice "Detener".
-                if (landGeneratePureFreqBtn && landGeneratePureFreqBtn.textContent === 'Detener Frecuencia') {
-                    // La llamada a stopAllDemoAudioPlayback() al inicio del listener general ya se encargó de detener
-                    // y nulificar activeLandPureFreqSourceNode. Aquí solo actualizamos UI.
+                if (activeLandPureFreqSourceNode) {
+                    stopLandingPureFrequencyPlayback();
                     if(landPureFreqFeedback) landPureFreqFeedback.textContent = 'Frecuencia pura detenida.';
                     if(landGeneratePureFreqBtn) landGeneratePureFreqBtn.textContent = 'Generar y Escuchar Frecuencia Pura';
                     validateLandingPureFrequency();
                     return;
                 }
 
-                // Si no, el botón actúa para GENERAR
+                stopAllDemoAudioPlayback(); // Detener otros audios de demo ANTES de generar uno nuevo aquí.
+
                 if (checkAndHandleGenerationLimit()) {
                      validateLandingPureFrequency();
                     return;
@@ -409,7 +412,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     audioStartedSuccessfully = true;
                     if (incrementGenerationCount()) {
                         stopLandingPureFrequencyPlayback();
-                        // El botón y feedback ya se actualizan por checkAndHandleGenerationLimit y stopLandingPureFrequencyPlayback
                         return;
                     }
                 } catch(e) {
@@ -428,17 +430,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         console.log('Callback onended disparado. Estado del nodo en onended (PURE FREQ):', activeLandPureFreqSourceNode, 'Feedback actual:', landPureFreqFeedback ? landPureFreqFeedback.textContent : 'N/A');
                         if (activeLandPureFreqSourceNode) {
                             if(landPureFreqFeedback) landPureFreqFeedback.textContent = `Frecuencia pura de ${frequency} Hz finalizada.`;
-                            // No nulificar aquí si stopLandingPureFrequencyPlayback lo hace, para evitar doble lógica.
-                            // Pero si onended es por fin natural, sí debe nulificarse.
-                            // stopLandingPureFrequencyPlayback() ya se encarga de nulificar.
+                            activeLandPureFreqSourceNode = null;
                         }
-                        // El texto del botón y la validación se manejan en stopLandingPureFrequencyPlayback o aquí si termina natural
-                        if(landGeneratePureFreqBtn && landGeneratePureFreqBtn.textContent === 'Detener Frecuencia') {
-                           if(landPureFreqFeedback && !landPureFreqFeedback.textContent.includes('detenida')) landPureFreqFeedback.textContent = `Frecuencia pura de ${frequency} Hz finalizada.`;
-                           landGeneratePureFreqBtn.textContent = 'Generar y Escuchar Frecuencia Pura';
-                           validateLandingPureFrequency();
+                        if(landGeneratePureFreqBtn) {
+                            landGeneratePureFreqBtn.textContent = 'Generar y Escuchar Frecuencia Pura';
+                            validateLandingPureFrequency();
                         }
-                         if(activeLandPureFreqSourceNode) activeLandPureFreqSourceNode = null; // Asegurar nulificación si terminó natural
                     };
                 } else {
                     if(landGeneratePureFreqBtn) {
@@ -461,74 +458,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Lógica para Demo de Audios de Stock (Escucha) ---
+    // Ya no es necesaria la lógica JS compleja aquí porque usamos <audio controls>
     if (landStockAudioList) {
-        const playButtons = landStockAudioList.querySelectorAll('.pfql-stock-audio-item button.cta-btn');
-        playButtons.forEach(button => {
-            button.addEventListener('click', (e) => {
-                const clickedButton = e.target;
-                const audioSrc = clickedButton.dataset.src;
-                const audioNameElement = clickedButton.closest('.pfql-stock-audio-item').querySelector('strong');
-                const audioName = audioNameElement ? audioNameElement.textContent : 'Audio de stock';
-
-                if (currentLandingStockAudio && currentStockAudioName === audioName && !currentLandingStockAudio.paused) {
-                    currentLandingStockAudio.pause();
-                    if(landStockFeedback) landStockFeedback.textContent = `${audioName} pausado.`;
-                    clickedButton.textContent = 'Reproducir';
-                } else if (currentLandingStockAudio && currentStockAudioName === audioName && currentLandingStockAudio.paused) {
-                    // Antes de reanudar, detener otros audios de Web Audio API
-                    stopAllLandingBinauralPlayback();
-                    stopLandingPureFrequencyPlayback();
-                    currentLandingStockAudio.play().then(() => {
-                        if(landStockFeedback) landStockFeedback.textContent = `Reproduciendo: ${audioName}`;
-                        clickedButton.textContent = 'Detener';
-                    }).catch(err => {
-                        console.error("Error al reanudar stock audio:", err);
-                        if(landStockFeedback) landStockFeedback.textContent = `Error al reanudar ${audioName}.`;
-                    });
-                } else {
-                    stopAllDemoAudioPlayback();
-
-                    currentLandingStockAudio = new Audio(audioSrc);
-                    currentStockAudioName = audioName;
-                    currentStockAudioButton = clickedButton;
-
-                    currentLandingStockAudio.play().then(() => {
-                        if(landStockFeedback) landStockFeedback.textContent = `Reproduciendo: ${audioName}`;
-                        clickedButton.textContent = 'Detener';
-                        playButtons.forEach(btn => {
-                            if (btn !== clickedButton) {
-                                btn.textContent = 'Reproducir';
-                            }
-                        });
-                    }).catch(err => {
-                        console.error(`Error al reproducir ${audioName} desde ${audioSrc}:`, err);
-                        if(landStockFeedback) landStockFeedback.textContent = `Error al intentar reproducir ${audioName}. (Archivo no encontrado o formato no soportado).`;
-                        currentLandingStockAudio = null;
-                        currentStockAudioName = '';
-                        currentStockAudioButton = null;
-                        clickedButton.textContent = 'Reproducir';
-                    });
-
-                    currentLandingStockAudio.onended = () => {
-                        if(landStockFeedback) landStockFeedback.textContent = `${audioName} finalizado.`;
-                        clickedButton.textContent = 'Reproducir';
-                        currentLandingStockAudio = null;
-                        currentStockAudioName = '';
-                        currentStockAudioButton = null;
-                    };
-
-                    currentLandingStockAudio.onerror = (err) => {
-                        console.error(`Error en el elemento de audio para ${audioName} desde ${audioSrc}:`, err);
-                        if(landStockFeedback) landStockFeedback.textContent = `No se pudo cargar el audio: ${audioName}.`;
-                        clickedButton.textContent = 'Reproducir';
-                        currentLandingStockAudio = null;
-                        currentStockAudioName = '';
-                        currentStockAudioButton = null;
-                    };
+        const audioElements = landStockAudioList.querySelectorAll('audio');
+        audioElements.forEach(audioEl => {
+            audioEl.addEventListener('play', () => {
+                // Cuando un audio de stock HTML5 comienza, detener los de Web Audio API
+                stopAllLandingBinauralPlayback();
+                stopLandingPureFrequencyPlayback();
+                // También detener otros audios de stock HTML5 para que solo suene uno
+                audioElements.forEach(otherAudioEl => {
+                    if (otherAudioEl !== audioEl) {
+                        otherAudioEl.pause();
+                        // otherAudioEl.currentTime = 0; // Opcional: resetear
+                    }
+                });
+                if (landStockFeedback) landStockFeedback.textContent = `Reproduciendo: ${audioEl.closest('.pfql-stock-audio-item').querySelector('strong').textContent}`;
+            });
+            audioEl.addEventListener('pause', () => {
+                 if (landStockFeedback && landStockFeedback.textContent.includes(audioEl.closest('.pfql-stock-audio-item').querySelector('strong').textContent)) {
+                    landStockFeedback.textContent = `${audioEl.closest('.pfql-stock-audio-item').querySelector('strong').textContent} pausado.`;
+                }
+            });
+            audioEl.addEventListener('ended', () => {
+                 if (landStockFeedback && landStockFeedback.textContent.includes(audioEl.closest('.pfql-stock-audio-item').querySelector('strong').textContent)) {
+                    landStockFeedback.textContent = `${audioEl.closest('.pfql-stock-audio-item').querySelector('strong').textContent} finalizado.`;
                 }
             });
         });
     }
+
 
     // Inicializar validaciones y contador al cargar
     if (landBinauralFreqLeftInput && landBinauralFreqRightInput) {
