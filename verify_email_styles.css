@@ -1,0 +1,141 @@
+/* ESTILOS GENERALES (Base del Tema Peacefreq) */
+body {
+  font-family: 'Raleway', sans-serif;
+  background-color: #f9f4ff; /* Fondo violeta muy pálido */
+  color: #333; /* Color de texto principal */
+  margin: 0;
+  padding: 40px 20px; /* Padding general para centrar contenido si no es full-width */
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centrar contenido como el header y footer si no son full-width */
+  min-height: 100vh;
+}
+
+/* CONTENEDOR PRINCIPAL (Usado para header, main, footer) */
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 20px 40px;
+}
+
+body > header.container,
+body > footer.container {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+/* Para verify_email.html, el main container puede ser un poco más ancho que form-container */
+main.container {
+    padding: 30px 40px;
+    max-width: 700px; /* Un poco más ancho para mensajes */
+}
+
+
+/* DIVISORES */
+.divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #7030a0, transparent);
+  margin: 30px 0;
+}
+
+/* TIPOGRAFÍA (Base del Tema) */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: #7030a0;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.intro {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 15px; /* Un poco menos de margen para esta página */
+  color: #555;
+}
+
+strong { /* Para resaltar el email, etc. */
+  font-weight: 700;
+  color: #5a2680;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* CTA (CALL TO ACTION) BUTTON (Base del Tema) */
+.cta-btn {
+  display: inline-block;
+  background-color: #7030a0;
+  color: white !important;
+  padding: 12px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  font-family: 'Raleway', sans-serif;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #5a2680;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Estilo para el área de feedback (reutilizado) */
+.pfql-feedback-area {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    background-color: #f0e6ff;
+    border-left: 4px solid #7030a0;
+    color: #5a2680;
+    border-radius: 4px;
+    min-height: 1.5em;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Estilos para enlaces en general */
+main.container p a,
+footer.container p a {
+    color: #7030a0;
+    font-weight: 500;
+    text-decoration: underline;
+}
+main.container p a:hover,
+footer.container p a:hover {
+    color: #5a2680;
+    text-decoration: none;
+}
+
+/* RESPONSIVE (Heredado del tema general, se aplicará) */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  main.container {
+    padding: 25px 20px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+}

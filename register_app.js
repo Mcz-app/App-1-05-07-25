@@ -91,6 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 name: name.trim(),
                 email: email.trim().toLowerCase(), // Guardar email en minúsculas para consistencia
                 password: password, // Guardar contraseña tal cual (sin hashear para MVP)
+                isVerified: false, // Nuevo usuario no está verificado por defecto
                 newsletterSubscribed: newsletterSubscribed, // Guardar preferencia
                 createdAt: new Date().toISOString()
             };
@@ -98,12 +99,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const saveResult = saveUserToLocalStorage(newUser);
 
             if (saveResult.success) {
-                displayFeedback(saveResult.message, false);
+                // No mostramos "Registro exitoso" aquí, sino que guiamos al siguiente paso.
+                // displayFeedback(saveResult.message, false);
                 registerForm.reset(); // Limpiar formulario
-                // Redirigir a login.html después de un breve retraso para que el usuario vea el mensaje
+
+                // Guardar el email temporalmente para que verify_email.html lo pueda leer si los params fallan
+                // Opcional, pero puede ser un fallback. Por ahora, confiaremos en el param URL.
+                // localStorage.setItem('peacefreqPendingVerificationEmail', newUser.email);
+
+                displayFeedback("¡Registro casi completo! Serás redirigido para verificar tu correo.", false);
+
                 setTimeout(() => {
-                    window.location.href = 'login.html';
-                }, 2000); // 2 segundos de retraso
+                    const targetUrl = `verify_email.html?email=${encodeURIComponent(newUser.email)}`;
+                    console.log("register_app.js: Redirigiendo a:", targetUrl, "(Valor de newUser.email:", newUser.email + ")"); // NUEVO LOG
+                    window.location.href = targetUrl;
+                }, 2500); // 2.5 segundos de retraso
             } else {
                 displayFeedback(saveResult.message, true);
             }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifica tu Correo - Peacefreq</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="verify_email_styles.css">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> -->
+</head>
+<body>
+
+    <header class="container" style="text-align: center; padding: 20px 0;">
+        <h1>Verifica tu Correo Electrónico</h1>
+    </header>
+
+    <main class="container" style="text-align: center; max-width: 600px;">
+        <p class="intro" style="margin-top: 20px;">¡Gracias por registrarte en Peacefreq!</p>
+        <p>Para completar tu registro, hemos enviado (simulado el envío) un correo de verificación a <strong id="pfql-verify-email-address" style="color: #5a2680;">[email se mostrará aquí]</strong>.</p>
+        <p>Por favor, haz clic en el enlace de ese correo para activar tu cuenta. Si no ves el correo en tu bandeja de entrada, asegúrate de revisar tu carpeta de spam o correo no deseado.</p>
+
+        <hr class="divider" style="margin: 30px auto; width: 80%;">
+
+        <p class="note" style="margin-top: 10px; margin-bottom: 20px;">(Para esta simulación de demostración, puedes activar tu cuenta haciendo clic en el botón de abajo).</p>
+
+        <button id="pfql-simulate-verify-btn" class="cta-btn" style="width: auto; margin-top: 10px; padding: 15px 30px; font-size: 1.1rem;">Activar Mi Cuenta (Simulación)</button>
+
+        <p id="pfql-verify-feedback" class="pfql-feedback-area" style="text-align:center; display:none; margin-top:25px;"></p>
+
+        <p style="margin-top: 40px;">
+            <a href="login.html" style="color: #7030a0; margin-right: 15px;">Volver a Iniciar Sesión</a> |
+            <a href="landing.html" style="color: #7030a0; margin-left: 15px;">Volver a la Página Principal</a>
+        </p>
+    </main>
+
+    <footer class="container" style="text-align: center; padding: 20px 0; margin-top: 30px;">
+        <hr class="divider" style="margin-top:0; margin-bottom: 20px;">
+        <p>&copy; 2023-2024 Peacefreq. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="verify_email_app.js"></script>
+</body>
+</html>

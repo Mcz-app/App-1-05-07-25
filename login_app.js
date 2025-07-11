@@ -54,7 +54,19 @@ document.addEventListener('DOMContentLoaded', () => {
             return { success: false, message: "Correo electrónico o contraseña incorrectos." };
         }
 
+        // Verificar contraseña
         if (foundUser.password === password) { // Comparación directa para MVP
+            // Verificar si la cuenta está activada
+            if (foundUser.isVerified === false) { // Ser explícito con el false
+                return {
+                    success: false,
+                    message: "Tu cuenta aún no ha sido verificada. Por favor, revisa el correo que te enviamos (simulado) y haz clic en el enlace de activación.",
+                    verificationPending: true
+                };
+            }
+            // Si isVerified es true, o si la propiedad no existe (para usuarios antiguos antes de esta lógica), permitir login.
+            // Para ser más estricto, se podría requerir que isVerified sea explícitamente true.
+            // Por ahora, si no es explícitamente false, se asume verificado o antiguo (y se permite).
             return { success: true, user: foundUser };
         } else {
             return { success: false, message: "Correo electrónico o contraseña incorrectos." };
@@ -79,14 +91,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (verificationResult.success) {
                 displayLoginFeedback("¡Inicio de sesión exitoso! Redirigiendo...", false);
-                localStorage.setItem(CURRENT_USER_SESSION_KEY, verificationResult.user.email); // Guardar email del usuario actual
+                localStorage.setItem(CURRENT_USER_SESSION_KEY, verificationResult.user.email);
 
-                // Redirigir a app_main.html después de un breve retraso
                 setTimeout(() => {
-                    window.location.href = 'app_main.html'; // app_main.html se creará después
-                }, 1500); // 1.5 segundos de retraso
+                    window.location.href = 'app_main.html';
+                }, 1500);
             } else {
-                displayLoginFeedback(verificationResult.message, true);
+                // Chequear si el fallo fue por verificación pendiente
+                if (verificationResult.verificationPending) {
+                    displayLoginFeedback(verificationResult.message, true); // Mensaje específico de verificación
+                    // Opcional: añadir un enlace/botón para reenviar email de verificación aquí
+                } else {
+                    displayLoginFeedback(verificationResult.message, true); // Otro tipo de error (ej. credenciales incorrectas)
+                }
             }
         });
     }
